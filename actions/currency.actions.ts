@@ -25,17 +25,17 @@ export async function addCurrencyAction(
   payload: AddCurrencyInput
 ) {
   await addCurrency(payload)
-  revalidatePath("/settings")
+  revalidatePath("/dashboard/settings")
 }
 
 /* DELETE */
 export async function deleteCurrencyAction(id: string) {
   await deleteCurrency(id)
-  revalidatePath("/settings")
+  revalidatePath("/dashboard/settings")
 }
 
 /* UPDATE DEFAULT */
 export async function setDefaultCurrencyAction(code: string) {
   await setDefaultCurrency(code)
-  revalidatePath("/")
+  revalidatePath("/dashboard")
 }
