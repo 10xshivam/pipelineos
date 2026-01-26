@@ -213,6 +213,7 @@ function PipelineRow({
                                         name: milestone.name,
                                         amount: milestone.amount,
                                         date: milestone.date,
+                                        status: milestone.status || "pipeline",
                                     })}
                                 >
                                     <Pencil className="h-3.5 w-3.5" />
