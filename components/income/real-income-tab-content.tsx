@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { ChevronDown, ChevronRight, Pencil } from "lucide-react"
+import { ChevronDown, ChevronRight, Pencil, CheckCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
     Table,
@@ -17,6 +17,7 @@ import { IconTrashFilled } from "@tabler/icons-react"
 import { AddRealIncomeDialog } from "@/components/income/add-real-income-dialog"
 import { EditRealIncomeDialog } from "@/components/income/edit-real-income-dialog"
 import { fetchRealIncomeAction, deleteRealIncomeAction } from "@/actions/real-income.actions"
+import { closeRealIncomeAction } from "@/actions/pipeline-status.actions"
 import {
     RealIncomeRaw,
     RealIncome,
@@ -53,8 +54,15 @@ function normalizeRealIncome(raw: RealIncomeRaw): RealIncome {
         accounts: normalizeRelation(raw.accounts),
         accepted_income: normalizedAcceptedIncome ? {
             invoice_number: normalizedAcceptedIncome.invoice_number,
-            pipeline_projects: normalizeRelation(normalizedAcceptedIncome.pipeline_projects),
-            pipeline_milestones: normalizeRelation(normalizedAcceptedIncome.pipeline_milestones),
+            pipeline_projects: normalizeRelation(normalizedAcceptedIncome.pipeline_projects) ? {
+                id: normalizeRelation(normalizedAcceptedIncome.pipeline_projects).id,
+                project_name: normalizeRelation(normalizedAcceptedIncome.pipeline_projects).project_name,
+                client_name: normalizeRelation(normalizedAcceptedIncome.pipeline_projects).client_name,
+            } : null,
+            pipeline_milestones: normalizeRelation(normalizedAcceptedIncome.pipeline_milestones) ? {
+                id: normalizeRelation(normalizedAcceptedIncome.pipeline_milestones).id,
+                name: normalizeRelation(normalizedAcceptedIncome.pipeline_milestones).name,
+            } : null,
         } : null,
     }
 }
@@ -64,6 +72,7 @@ const stageColors: Record<string, string> = {
     pipeline: "bg-emerald-100 text-emerald-700 border-emerald-200",
     accepted: "bg-blue-100 text-blue-700 border-blue-200",
     paid: "bg-green-100 text-green-700 border-green-200",
+    closed: "bg-neutral-100 text-neutral-700 border-neutral-200",
 }
 
 // Badge component for stage display
@@ -82,18 +91,22 @@ function RealIncomeRow({
     project,
     onDelete,
     onEdit,
+    onClose,
 }: {
     project: RealIncomeGroupedProject
     onDelete: (id: string) => Promise<void>
     onEdit: (income: EditingRealIncome) => void
+    onClose: (realIncomeId: string) => Promise<void>
 }) {
     const [isExpanded, setIsExpanded] = useState(false)
     const [isDeleting, setIsDeleting] = useState(false)
+    // const [isClosing, setIsClosing] = useState(false)
 
     const formatAmount = (amount: number, currency: string) => {
         return new Intl.NumberFormat("en-US", {
             style: "currency",
             currency: currency,
+            currencyDisplay: "narrowSymbol",
             minimumFractionDigits: 2,
         }).format(amount)
     }
@@ -192,6 +205,19 @@ function RealIncomeRow({
                                     <Button
                                         variant="ghost"
                                         size="icon"
+                                        className="h-7 w-7 text-neutral-600 hover:text-neutral-700"
+                                        onClick={async () => {
+                                            if (confirm(`Are you sure you want to close milestone "${milestone.name}"?`)) {
+                                                await onClose(milestone.id)
+                                            }
+                                        }}
+                                        title="Close milestone"
+                                    >
+                                        <CheckCircle className="h-3.5 w-3.5" />
+                                    </Button>
+                                    <Button
+                                        variant="ghost"
+                                        size="icon"
                                         className="h-7 w-7 text-destructive hover:text-destructive"
                                         onClick={() => handleDelete(milestone.id, milestone.name)}
                                         disabled={isDeleting}
@@ -248,6 +274,22 @@ function RealIncomeRow({
                     >
                         <Pencil className="h-3.5 w-3.5" />
                     </Button>
+                    <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-7 w-7 text-neutral-600 hover:text-neutral-700"
+                        onClick={async () => {
+                            if (confirm(`Are you sure you want to close project "${project.projectName}"?`)) {
+                                // For whole project, we have project.projectIncome.id
+                                if (project.projectIncome) {
+                                    await onClose(project.projectIncome.id)
+                                }
+                            }
+                        }}
+                        title="Close project"
+                    >
+                        <CheckCircle className="h-3.5 w-3.5" />
+                    </Button>
                     {project.projectIncome && (
                         <Button
                             variant="ghost"
@@ -270,10 +312,12 @@ function RealIncomeTable({
     data,
     onDelete,
     onEdit,
+    onClose,
 }: {
     data: RealIncomeGroupedProject[]
     onDelete: (id: string) => Promise<void>
     onEdit: (income: EditingRealIncome) => void
+    onClose: (realIncomeId: string) => Promise<void>
 }) {
     return (
         <Table>
@@ -301,6 +345,7 @@ function RealIncomeTable({
                             project={project}
                             onDelete={onDelete}
                             onEdit={onEdit}
+                            onClose={onClose}
                         />
                     ))
                 )}
@@ -316,9 +361,11 @@ function groupByProject(incomeData: RealIncome[]): RealIncomeGroupedProject[] {
     for (const income of incomeData) {
         const projectName = income.accepted_income?.pipeline_projects?.project_name || "Unknown Project"
         const clientName = income.accepted_income?.pipeline_projects?.client_name || "Unknown Client"
+        const projectId = income.accepted_income?.pipeline_projects?.id || ""
 
         if (!projectMap.has(projectName)) {
             projectMap.set(projectName, {
+                projectId,
                 projectName,
                 clientName,
                 totalAmount: 0,
@@ -333,11 +380,13 @@ function groupByProject(incomeData: RealIncome[]): RealIncomeGroupedProject[] {
 
         // Check if this is a milestone payment
         const milestoneName = income.accepted_income?.pipeline_milestones?.name
+        const milestoneId = income.accepted_income?.pipeline_milestones?.id
 
-        if (milestoneName) {
+        if (milestoneName && milestoneId) {
             project.hasMilestones = true
             project.milestones.push({
                 id: income.id,
+                milestoneId,
                 name: milestoneName,
                 amount: income.amount,
                 currency: income.currency,
@@ -403,6 +452,15 @@ export function RealIncomeTabContent() {
         setIsEditDialogOpen(true)
     }
 
+    const handleClose = async (realIncomeId: string) => {
+        try {
+            await closeRealIncomeAction(realIncomeId)
+            loadRealIncome()
+        } catch (error) {
+            console.error("Error closing income:", error)
+        }
+    }
+
     const groupedData = groupByProject(realIncome)
 
     if (isLoading) {
@@ -424,6 +482,7 @@ export function RealIncomeTabContent() {
                     data={groupedData}
                     onDelete={handleDelete}
                     onEdit={handleEdit}
+                    onClose={handleClose}
                 />
             </Card>
 

@@ -46,10 +46,12 @@ export type RealIncome = {
   accepted_income: {
     invoice_number: string;
     pipeline_projects: {
+      id: string;
       project_name: string;
       client_name: string;
     } | null;
     pipeline_milestones: {
+      id: string;
       name: string;
     } | null;
   } | null;
@@ -57,7 +59,8 @@ export type RealIncome = {
 
 // Grouped milestone for real income display
 export type RealIncomeMilestone = {
-  id: string;
+  id: string; // payment id
+  milestoneId: string;
   name: string;
   amount: number;
   currency: string;
@@ -68,6 +71,7 @@ export type RealIncomeMilestone = {
 
 // Grouped project for real income table
 export type RealIncomeGroupedProject = {
+  projectId: string;
   projectName: string;
   clientName: string;
   totalAmount: number;

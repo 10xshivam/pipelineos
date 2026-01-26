@@ -20,15 +20,18 @@ export async function getRealIncome() {
       accepted_income (
         invoice_number,
         pipeline_projects (
+          id,
           project_name,
           client_name
         ),
         pipeline_milestones (
+          id,
           name
         )
       )
     `,
     )
+    .eq("status", "real")
     .order("received_date", { ascending: false });
 
   if (error) throw error;

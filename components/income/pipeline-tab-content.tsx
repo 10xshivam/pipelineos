@@ -65,6 +65,7 @@ function PipelineRow({
         return new Intl.NumberFormat("en-US", {
             style: "currency",
             currency: currency,
+            currencyDisplay: "narrowSymbol",
             minimumFractionDigits: 2,
         }).format(amount)
     }

@@ -5,6 +5,7 @@ import { PipelineTabContent } from "@/components/income/pipeline-tab-content"
 import { AcceptedTabContent } from "@/components/income/accepted-tab-content"
 import { RealIncomeTabContent } from "@/components/income/real-income-tab-content"
 import { RejectedTabContent } from "@/components/income/rejected-tab-content"
+import { ClosedTabContent } from "@/components/income/closed-tab-content"
 
 export default function IncomePageView() {
     return (
@@ -21,7 +22,8 @@ export default function IncomePageView() {
                         <TabsTrigger value="pipeline" className="px-2.5 data-[state=active]:shadow-none data-[state=active]:border data-[state=active]:border-neutral-300 text-neutral-500 data-[state=active]:text-neutral-700 tracking-tight text-xs">Pipeline</TabsTrigger>
                         <TabsTrigger value="accepted" className="px-2.5 data-[state=active]:shadow-none data-[state=active]:border data-[state=active]:border-neutral-300 text-neutral-500 data-[state=active]:text-neutral-700 tracking-tight text-xs">Accepted</TabsTrigger>
                         <TabsTrigger value="real-income" className="px-2.5 data-[state=active]:shadow-none data-[state=active]:border data-[state=active]:border-neutral-300 text-neutral-500 data-[state=active]:text-neutral-700 tracking-tight text-xs">Real Income</TabsTrigger>
-                        <TabsTrigger value="rejected"  className="px-2.5 data-[state=active]:shadow-none data-[state=active]:border data-[state=active]:border-neutral-300 text-neutral-500 data-[state=active]:text-neutral-700 tracking-tight text-xs">Rejected</TabsTrigger>
+                        <TabsTrigger value="rejected" className="px-2.5 data-[state=active]:shadow-none data-[state=active]:border data-[state=active]:border-neutral-300 text-neutral-500 data-[state=active]:text-neutral-700 tracking-tight text-xs">Rejected</TabsTrigger>
+                        <TabsTrigger value="closed" className="px-2.5 data-[state=active]:shadow-none data-[state=active]:border data-[state=active]:border-neutral-300 text-neutral-500 data-[state=active]:text-neutral-700 tracking-tight text-xs">Closed</TabsTrigger>
                     </TabsList>
                 </div>
 
@@ -43,6 +45,11 @@ export default function IncomePageView() {
                 {/* Rejected Tab Content */}
                 <TabsContent value="rejected" className="mt-4">
                     <RejectedTabContent />
+                </TabsContent>
+
+                {/* Closed Tab Content */}
+                <TabsContent value="closed" className="mt-4">
+                    <ClosedTabContent />
                 </TabsContent>
             </Tabs>
         </div>
