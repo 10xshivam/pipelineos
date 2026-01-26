@@ -17,17 +17,19 @@ async function getCurrencyContext() {
   }
 
   const currencyMap = new Map(
-    currencies.map((c) => [c.code, { rate: c.rate, symbol: c.symbol }]),
+    currencies.map((c) => [c.code, { rate: c.rate, symbol: c.symbol, code: c.code }]),
   );
 
-  const defaultCurrency = currencyMap.get(
-    settings?.default_currency || currencies[0]?.code,
-  );
+  const defaultCurrencyCode = settings?.default_currency || currencies[0]?.code;
+  const defaultCurrency =
+    currencyMap.get(defaultCurrencyCode) ||
+    currencyMap.get(currencies[0]?.code);
 
   return {
     currencyMap,
     defaultRate: defaultCurrency?.rate || 1,
     defaultSymbol: defaultCurrency?.symbol || "$",
+    defaultCode: defaultCurrency?.code || "USD",
   };
 }
 
