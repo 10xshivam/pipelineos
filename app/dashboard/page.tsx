@@ -13,8 +13,10 @@ import { fetchDashboardAction } from "@/actions/dashboard.actions"
 import { typeLabels } from "@/constants/dashboard"
 import { formatBalance } from "@/lib/formatBalance"
 import { IconBuildingBank, IconCalculator, IconChartDonut, IconClock, IconGitPullRequestClosed, IconRepeat, IconShoppingCart, IconSquareRoundedCheck, IconUsers } from '@tabler/icons-react';
+import { unstable_noStore } from "next/cache"
 
 export default async function DashboardPage() {
+    unstable_noStore()
     const data = await fetchDashboardAction()
 
     return (

@@ -80,7 +80,8 @@ export async function getEligibleForAcceptance() {
       )
     `,
     )
-    .order("created_at", { ascending: false });
+    .order("created_at", { ascending: false })
+    .eq("status", "pipeline");
 
   if (projectsError) throw projectsError;
 
