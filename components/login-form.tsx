@@ -23,6 +23,7 @@ import { loginSchema } from "@/schema/loginSchema";
 import { login } from "@/services/auth.service";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import Image from "next/image"
 
 export function LoginForm({
   className,
@@ -52,12 +53,15 @@ export function LoginForm({
   }
 
   return (
-    <div className={cn("flex flex-col gap-6", className)} {...props}>
-      <Card>
+    <div className={cn("flex flex-col gap-6 border p-1.5 rounded-xl bg-neutral-100", className)} {...props}>
+      <Card className="shadow-none">
         <CardHeader>
-          <CardTitle>Login to your account</CardTitle>
-          <CardDescription>
-            Enter your email below to login to your account
+          <div className="p-1.5 border mx-auto rounded-lg bg-neutral-100 mb-4">
+            <Image src="/image.png" alt="Logo" width={50} height={50} className="rounded-md" />
+          </div>
+          <CardTitle className="text-2xl text-center font-semibold tracking-tight">Welcome Back</CardTitle>
+          <CardDescription className="text-center text-neutral-400">
+            Enter your details below to login to your account
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -70,14 +74,15 @@ export function LoginForm({
                 name="email"
                 control={form.control}
                 render={({ field, fieldState }) => (
-                  <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel htmlFor={field.name}>Email</FieldLabel>
+                  <Field data-invalid={fieldState.invalid} className="gap-1.5">
+                    <FieldLabel htmlFor={field.name} className="text-neutral-500">Email</FieldLabel>
                     <Input
                       {...field}
                       id={field.name}
                       aria-invalid={fieldState.invalid}
                       placeholder="johndoe@gmail.com"
                       autoComplete="off"
+                      className="h-10"
                     />
                     {fieldState.invalid && (
                       <FieldError errors={[fieldState.error]} />
@@ -89,14 +94,15 @@ export function LoginForm({
                 name="password"
                 control={form.control}
                 render={({ field, fieldState }) => (
-                  <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel htmlFor={field.name}>Password</FieldLabel>
+                  <Field data-invalid={fieldState.invalid} className="gap-1.5">
+                    <FieldLabel htmlFor={field.name} className="text-neutral-500">Password</FieldLabel>
                     <Input
                       {...field}
                       id={field.name}
                       aria-invalid={fieldState.invalid}
                       placeholder="Enter your password"
                       autoComplete="off"
+                      className="h-10"
                     />
 
                     {fieldState.invalid && (
@@ -106,7 +112,9 @@ export function LoginForm({
                 )}
               />
               <Field>
-                <Button type="submit" disabled={loading}>{loading ? "Logging in..." : "Login"}</Button>
+                <Button type="submit" className="
+                                flex items-center justify-center gap-2 px-8 py-3 font-sans text-base font-semibold text-blue-100 hover:text-white tracking-tight rounded-lg h-10 bg-gradient-to-b from-blue-600 to-blue-700 shadow-[inset_0_4px_6px_rgba(255,255,255,0.4),inset_0_-4px_6px_rgba(255,255,255,0.2),inset_0_0_0_1px_rgba(255,255,255,0.1)]
+                            " disabled={loading}>{loading ? "Logging in..." : "Login"}</Button>
               </Field>
             </FieldGroup>
           </form>
