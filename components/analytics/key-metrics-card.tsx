@@ -49,9 +49,9 @@ export function KeyMetricsCard({ data, symbol, formatCurrency }: KeyMetricsCardP
                                 isNetNegative ? "bg-red-100" : "bg-violet-100"
                             )}
                             style={{
-                                width: 90,
-                                height: 90,
-                                left: '6%',
+                                width: 75,
+                                height: 75,
+                                left: '5%',
                                 top: '50%',
                                 transform: 'translateY(-50%)'
                             }}
@@ -68,10 +68,10 @@ export function KeyMetricsCard({ data, symbol, formatCurrency }: KeyMetricsCardP
                         <div
                             className="absolute flex items-center justify-center rounded-full bg-emerald-100 transition-transform hover:scale-105 cursor-pointer"
                             style={{
-                                width: 90,
-                                height: 90,
-                                left: '30%',
-                                top: '2%'
+                                width: 75,
+                                height: 75,
+                                left: '28%',
+                                top: '5%'
                             }}
                         >
                             <span className="text-lg font-semibold font-mono text-emerald-600 tracking-tight">
@@ -83,10 +83,10 @@ export function KeyMetricsCard({ data, symbol, formatCurrency }: KeyMetricsCardP
                         <div
                             className="absolute flex items-center justify-center rounded-full bg-sky-100 transition-transform hover:scale-105 cursor-pointer"
                             style={{
-                                width: 90,
-                                height: 90,
-                                left: '55%',
-                                top: '40%'
+                                width: 75,
+                                height: 75,
+                                left: '52%',
+                                top: '45%'
                             }}
                         >
                             <span className="text-lg font-semibold font-mono text-sky-600 tracking-tight">
@@ -101,10 +101,10 @@ export function KeyMetricsCard({ data, symbol, formatCurrency }: KeyMetricsCardP
                                 isMarginNegative ? "bg-red-100" : "bg-amber-100"
                             )}
                             style={{
-                                width: 90,
-                                height: 90,
-                                right: '2%',
-                                top: '8%'
+                                width: 75,
+                                height: 75,
+                                right: '5%',
+                                top: '10%'
                             }}
                         >
                             <span className={cn(

@@ -22,18 +22,15 @@ export default async function DashboardPage() {
     return (
         <div className="px-4 flex flex-col min-h-screen bg-muted/30">
             {/* Header */}
-            <div className="flex gap-0.5 border-b-[1.5px] h-16 items-center pl-0.5 py-2">
+            <div className="flex flex-col md:flex-row gap-0.5 md:gap-2 border-b-[1.5px] min-h-16 items-start md:items-center pl-0.5 py-4 md:py-2">
                 <h1 className="text-[1.4rem] font-semibold tracking-tighter text-neutral-500">Financial Overview</h1>
-                {/* <p className="text-neutral-400 text-xs tracking-tight leading-none">
-                    A consolidated view of your active revenue streams and expenditures
-                </p> */}
             </div>
 
             <div className="flex flex-col gap-7 py-4">
                 {/* Income Section */}
                 <section className="flex flex-col gap-2">
                     <h2 className="font-medium tracking-tighter text-neutral-400">Income</h2>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
                         <StatCard
                             icon={IconGitPullRequestClosed}
                             label="Pipeline Income"
@@ -55,7 +52,7 @@ export default async function DashboardPage() {
                 {/* Expenses Section */}
                 <section className="flex flex-col gap-2">
                     <h2 className="font-medium tracking-tighter text-neutral-400">Expenses</h2>
-                    <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
                         <StatCard
                             icon={IconRepeat}
                             label="Subscriptions"
@@ -130,50 +127,52 @@ export default async function DashboardPage() {
                 <section className="flex flex-col gap-2">
                     <h2 className="font-medium tracking-tighter text-neutral-400">Accounts</h2>
                     <Card className="p-0 overflow-hidden rounded-lg border-none bg-white ">
-                        <Table>
-                            <TableHeader>
-                                <TableRow className="bg-neutral-100">
-                                    <TableHead className="text-xs uppercase tracking-wide text-muted-foreground font-medium pl-4">
-                                        Account Name
-                                    </TableHead>
-                                    <TableHead className="text-xs uppercase tracking-wide text-muted-foreground font-medium">
-                                        Type
-                                    </TableHead>
-                                    <TableHead className="text-xs uppercase tracking-wide text-muted-foreground font-medium">
-                                        Currency
-                                    </TableHead>
-                                    <TableHead className="text-xs uppercase tracking-wide text-muted-foreground font-medium text-right pr-4">
-                                        Balance
-                                    </TableHead>
-                                </TableRow>
-                            </TableHeader>
-                            <TableBody>
-                                {data.accounts.map((account) => (
-                                    <TableRow key={account.id}>
-                                        <TableCell className="font-medium pl-4 text-sm text-neutral-600">{account.name}</TableCell>
-                                        <TableCell>
-                                            <span className="text-neutral-500 text-sm">
-                                                {typeLabels[account.type] || account.type}
-                                            </span>
-                                        </TableCell>
-                                        <TableCell className="font-mono tracking-tight pl-5 text-sm text-neutral-700">{account.currency}</TableCell>
-                                        <TableCell className="text-right font-medium pr-4 text-sm font-mono tracking-tighter text-neutral-600">
-                                            {formatBalance(account.balance, account.currency)}
-                                        </TableCell>
+                        <div className="overflow-x-auto">
+                            <Table>
+                                <TableHeader>
+                                    <TableRow className="bg-neutral-100">
+                                        <TableHead className="text-xs uppercase tracking-wide text-muted-foreground font-medium pl-4">
+                                            Account Name
+                                        </TableHead>
+                                        <TableHead className="text-xs uppercase tracking-wide text-muted-foreground font-medium">
+                                            Type
+                                        </TableHead>
+                                        <TableHead className="text-xs uppercase tracking-wide text-muted-foreground font-medium">
+                                            Currency
+                                        </TableHead>
+                                        <TableHead className="text-xs uppercase tracking-wide text-muted-foreground font-medium text-right pr-4">
+                                            Balance
+                                        </TableHead>
                                     </TableRow>
-                                ))}
-                                {data.accounts.length === 0 && (
-                                    <TableRow>
-                                        <TableCell
-                                            colSpan={4}
-                                            className="text-center text-muted-foreground py-8"
-                                        >
-                                            No accounts found
-                                        </TableCell>
-                                    </TableRow>
-                                )}
-                            </TableBody>
-                        </Table>
+                                </TableHeader>
+                                <TableBody>
+                                    {data.accounts.map((account) => (
+                                        <TableRow key={account.id}>
+                                            <TableCell className="font-medium pl-4 text-sm text-neutral-600">{account.name}</TableCell>
+                                            <TableCell>
+                                                <span className="text-neutral-500 text-sm">
+                                                    {typeLabels[account.type] || account.type}
+                                                </span>
+                                            </TableCell>
+                                            <TableCell className="font-mono tracking-tight pl-5 text-sm text-neutral-700">{account.currency}</TableCell>
+                                            <TableCell className="text-right font-medium pr-4 text-sm font-mono tracking-tighter text-neutral-600">
+                                                {formatBalance(account.balance, account.currency)}
+                                            </TableCell>
+                                        </TableRow>
+                                    ))}
+                                    {data.accounts.length === 0 && (
+                                        <TableRow>
+                                            <TableCell
+                                                colSpan={4}
+                                                className="text-center text-muted-foreground py-8"
+                                            >
+                                                No accounts found
+                                            </TableCell>
+                                        </TableRow>
+                                    )}
+                                </TableBody>
+                            </Table>
+                        </div>
                     </Card>
                 </section>
             </div>

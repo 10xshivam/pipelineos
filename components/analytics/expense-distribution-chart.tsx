@@ -36,13 +36,13 @@ export function ExpenseDistributionChart({ data, symbol, formatCurrency }: Expen
             </CardHeader>
             <CardContent className="p-0">
                 <ChartContainer config={{}} className="h-[280px] w-full p-0">
-                    <PieChart>
+                    <PieChart margin={{ left: 40, right: 40 }}>
                         <Pie
                             data={chartData}
                             cx="50%"
                             cy="50%"
-                            innerRadius={55}
-                            outerRadius={90}
+                            innerRadius={40}
+                            outerRadius={65}
                             paddingAngle={3}
                             dataKey="value"
                             label={({ name, percentage }) => `${name}: ${percentage}%`}

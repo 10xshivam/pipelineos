@@ -27,7 +27,7 @@ import Link from "next/link"
 import { IconCashBanknoteFilled, IconLayoutAlignLeftFilled, IconLayoutDashboardFilled, IconPresentationAnalyticsFilled, IconReceiptDollarFilled, IconSettingsFilled } from '@tabler/icons-react';
 
 const navMain = [
-    { title: "Dashboard", url: "/dashboard", icon: IconLayoutDashboardFilled  },
+    { title: "Dashboard", url: "/dashboard", icon: IconLayoutDashboardFilled },
     { title: "Income", url: "/dashboard/income", icon: IconCashBanknoteFilled },
     { title: "Expenses", url: "/dashboard/expenses", icon: IconReceiptDollarFilled },
     { title: "Analytics", url: "/dashboard/analytics", icon: IconPresentationAnalyticsFilled },
@@ -44,8 +44,8 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
     }
 
     return (
-        <Sidebar {...props} className="px-2 bg-sidebar">
-            <SidebarHeader className="border-b px-0 border-neutral-200">
+        <Sidebar {...props} className="bg-sidebar">
+            <SidebarHeader className="border-b px-2 border-neutral-200">
                 <SidebarMenu>
                     <SidebarMenuItem>
                         <SidebarMenuButton
@@ -60,7 +60,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
             </SidebarHeader>
 
             <SidebarContent>
-                <SidebarGroup className="px-0">
+                <SidebarGroup className="px-2">
                     <SidebarGroupContent>
                         <SidebarMenu>
                             {navMain.map((item) => (
@@ -80,7 +80,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                 </SidebarGroup>
             </SidebarContent>
 
-            <SidebarFooter className="border-t px-0">
+            <SidebarFooter className="border-t px-2">
                 <SidebarMenuButton onClick={handleLogout} className="hover:bg-transparent border-[1.3px] text-neutral-500 border-neutral-200 h-10 rounded-lg flex justify-center items-center gap-2 hover:text-neutral-700 hover:border-neutral-300">
                     <IconLayoutAlignLeftFilled strokeWidth={2.5} className="!size-5" />
                     <span className="font-medium ">Logout</span>

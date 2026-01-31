@@ -107,13 +107,13 @@ export default function AnalyticsPageView() {
   return (
     <div className="px-4 flex flex-col min-h-screen bg-muted/30">
       {/* Header with Filter */}
-      <div className="flex gap-0.5 border-b-[1.5px] h-16 items-center pl-0.5 justify-between">
+      <div className="flex flex-col md:flex-row gap-4 border-b-[1.5px] min-h-16 items-start md:items-center pl-0.5 justify-between py-4 md:py-2">
         <div>
           <h2 className="text-[1.4rem] font-semibold tracking-tighter text-neutral-500">Analytics</h2>
         </div>
 
-        <div className="flex items-center gap-1.5 border px-2 py-1 rounded-sm bg-neutral-100 h-8">
-          <span className="text-neutral-500 font-medium tracking-tight text-sm leading-none">Filter Period :</span>
+        <div className="flex items-center gap-1.5 border px-2 py-1 rounded-sm bg-neutral-100 h-8 w-fit">
+          <span className="text-neutral-500 font-medium tracking-tight text-sm leading-none whitespace-nowrap">Filter Period :</span>
           <Select value={period} onValueChange={handlePeriodChange}>
             <SelectTrigger size="sm" className="w-fit bg-transparent text-xs font-semibold tracking-tight rounded-sm border-none shadow-none h-auto focus-visible:ring-0 focus-visible:border-transparent p-0 gap-1">
               <SelectValue />
@@ -220,7 +220,7 @@ export default function AnalyticsPageView() {
         ) : (
           <div className="flex flex-col gap-5">
             {/* Main Charts Row */}
-            <div className="grid grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {data && (
                 <>
                   <IncomeBreakdownChart
@@ -243,7 +243,7 @@ export default function AnalyticsPageView() {
             </div>
 
             {/* Bottom Row */}
-            <div className="grid grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {data && (
                 <>
                   <PipelineConversionCard

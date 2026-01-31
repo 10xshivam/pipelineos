@@ -171,10 +171,12 @@ export function AccountsSection() {
                 </div>
             ) : (
                 <Card className="p-0 overflow-hidden rounded-lg border-none bg-white">
-                    <AccountsTable
-                        data={accounts}
-                        onDelete={handleDelete}
-                    />
+                    <div className="overflow-x-auto">
+                        <AccountsTable
+                            data={accounts}
+                            onDelete={handleDelete}
+                        />
+                    </div>
                 </Card>
             )}
         </section>

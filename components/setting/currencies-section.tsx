@@ -169,12 +169,12 @@ export function CurrenciesSection() {
 
     return (
         <section className="flex flex-col gap-4">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <h2 className="font-medium tracking-tight text-neutral-400">Currencies</h2>
-                <div className="flex items-center gap-3">
+                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 w-full sm:w-auto">
                     {/* Default Currency Selector */}
-                    <div className="flex items-center gap-1.5 border px-2 py-1 rounded-sm bg-neutral-100 h-8">
-                        <span className="text-neutral-500 font-medium tracking-tight text-sm leading-none">Default Currency :</span>
+                    <div className="flex items-center gap-1.5 border px-2 py-1 rounded-sm bg-neutral-100 h-8 w-full sm:w-auto justify-between sm:justify-start">
+                        <span className="text-neutral-500 font-medium tracking-tight text-sm leading-none whitespace-nowrap">Default Currency :</span>
                         <Select
                             value={defaultCurrency}
                             onValueChange={handleDefaultChange}
@@ -202,10 +202,12 @@ export function CurrenciesSection() {
                 </div>
             ) : (
                 <Card className="p-0 overflow-hidden rounded-lg border-none bg-white">
-                    <CurrenciesTable
-                        data={currencies}
-                        onDelete={handleDelete}
-                    />
+                    <div className="overflow-x-auto">
+                        <CurrenciesTable
+                            data={currencies}
+                            onDelete={handleDelete}
+                        />
+                    </div>
                 </Card>
             )}
         </section>
